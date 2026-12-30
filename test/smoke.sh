@@ -41,7 +41,8 @@ for check in "get secrets -A" "create configmaps -n $ns" "delete pods -A"; do
 done
 
 # Same release name in a second namespace must not collide on the cluster-scoped objects.
-ns2=$ns-2
+# Digits only: unquoted in the templates, it would parse as a number and fail to install.
+ns2=2222
 helm upgrade --install "$release" . -n "$ns2" --create-namespace --wait
 kubectl get clusterrolebinding "arnica-collector-$ns2" -o jsonpath="{.subjects[0].namespace}" | grep -qx "$ns2"
 kubectl get clusterrole arnica-collector >/dev/null
